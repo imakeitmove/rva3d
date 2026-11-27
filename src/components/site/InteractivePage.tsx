@@ -23,6 +23,18 @@ export function InteractivePage() {
             </div>
           </div>
         </section>
+        <section className={styles.future} data-tone="paper" aria-labelledby="turbine-demo-title">
+          <div className={`${styles.width} ${styles.futureGrid}`}>
+            <div>
+              <p className={styles.label}>RVA3D / Studio study</p>
+              <h2 id="turbine-demo-title">Inside the Machine</h2>
+            </div>
+            <div>
+              <p className={styles.futureCopy}>See inside a running gas turbine. This self-initiated RVA3D industrial visualization uses an illustrative throttle, a cutaway view and a guided tour to show how the parts work together.</p>
+              <a className="editorial-link" href="https://turbine.rva3d.com/">Explore the gas turbine <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </div>
+        </section>
         <section className={styles.future} data-tone="paper" aria-labelledby="interactive-future-title">
           <div className={`${styles.width} ${styles.futureGrid}`}>
             <div>
