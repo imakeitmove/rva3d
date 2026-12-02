@@ -79,7 +79,7 @@ for (const [width, height] of (process.argv.includes("--interactions-only") ? []
     assert.deepEqual(overview.sections.map(item => item.id), ids);
     assert.deepEqual(overview.sections.slice(0, 5).map(item => item.heading), ["3D Animation", "Product & Technical Visualization", "Motion Design", "VFX & Compositing", "Interactive & Prototyping"]);
     assert(!overview.description.includes("Six ways"));
-    assert.equal(overview.anchors.filter(item => item.href === "/#contact").length, 1);
+    assert.equal(overview.anchors.filter(item => item.href === "https://cal.com/rva3d/consultation").length, 1);
     assert(!overview.anchors.some(item => /how-we-work|wawa|amsoil|five-below/.test(item.href)));
     assert.equal(overview.images.filter(item => item.src.includes("c3ca8a33d4f374c77b32")).length, 1);
     const rows = await run(`([...document.querySelectorAll('[data-capability-service]')].map(s=>{const h=s.querySelector('h2'),m=s.querySelector('figure'),c=s.lastElementChild;return {order:[...s.children].map(n=>n.tagName),links:c.querySelectorAll('a').length,h:h.getBoundingClientRect().toJSON(),m:m.getBoundingClientRect().toJSON(),c:c.getBoundingClientRect().toJSON(),hSize:parseFloat(getComputedStyle(h).fontSize),kSize:parseFloat(getComputedStyle(h.nextElementSibling).fontSize)}}))`);

@@ -20,7 +20,8 @@ export const buyerFaqs = [
   [
     "What happens after I get in touch?",
     // Previous answer: We’ll discuss what you need to make, when you need it and what you already have. From there, we can define the scope, estimate and review plan.
-    "A member of the RVA3D team will respond, gather the basics and arrange the right next conversation. We’ll discuss what you’re making, timing, available materials and who needs to be involved, then define the scope, estimate and review plan.",
+    // Previous first-contact answer: "A member of the RVA3D team will respond, gather the basics and arrange the right next conversation. We’ll discuss what you’re making, timing, available materials and who needs to be involved, then define the scope, estimate and review plan.",
+    "When you schedule a conversation, we’ll meet on Zoom for 30 minutes to talk through your idea, timing and what you already have. If you prefer to send a message, we’ll reply and work out the next step together.",
   ],
   [
     "How are projects priced?",

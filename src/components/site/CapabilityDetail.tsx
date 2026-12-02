@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { getCapabilityBySlug } from "@/content/capabilities";
 import proofData from "@/content/site/capability-proof-v2.generated.json";
 import type { WorkMedia } from "@/content/work/types";
+import { consultationUrl } from "@/lib/site/booking.mjs";
 import { siteHref } from "@/lib/site/paths";
 import { Shell } from "./Shell";
 import { SiteMedia } from "./SiteMedia";
@@ -22,7 +23,7 @@ export async function CapabilityDetail({ params }: { params: Promise<{ slug: str
       ["Match the photographed world", "Develop camera, perspective, movement, lighting, reflections, texture and timing as one integration problem."],
       ["Build what the shot needs", "Use controllable CG and compositing methods that serve the frame and keep revisions practical."],
       ["Finish for delivery", "Review the result in motion, preserve the intended focus and adapt approved work to the required formats."],
-    ].map(([title, text], i) => <article key={title}><p className="label">0{i + 1}</p><h3>{title}</h3><p>{text}</p></article>)}</div><h2>From one critical fix to a complete sequence.</h2><ul className="deliverable-list">{["Integrated final shots", "Screen, sign and graphic replacement", "CG and live-action compositing", "Tracked 3D elements", "Cleanup and removal", "Environmental extensions", "Effects animation", "Alternate branded and campaign formats"].map(item => <li key={item}>{item}</li>)}</ul><p>RVA3D can join during planning, step into an existing production or solve a focused post problem after the camera has wrapped.</p><a className="button" href={siteHref("/#contact")}>Talk through the shot ↗</a></section></Shell>;
+    ].map(([title, text], i) => <article key={title}><p className="label">0{i + 1}</p><h3>{title}</h3><p>{text}</p></article>)}</div><h2>From one critical fix to a complete sequence.</h2><ul className="deliverable-list">{["Integrated final shots", "Screen, sign and graphic replacement", "CG and live-action compositing", "Tracked 3D elements", "Cleanup and removal", "Environmental extensions", "Effects animation", "Alternate branded and campaign formats"].map(item => <li key={item}>{item}</li>)}</ul><p>RVA3D can join during planning, step into an existing production or solve a focused post problem after the camera has wrapped.</p><a className="button" href={consultationUrl}>Schedule a conversation ↗</a></section></Shell>;
 }
 
 // V1 deeper-page proof retained for restoration.
@@ -54,3 +55,5 @@ export async function CapabilityDetail({ params }: { params: Promise<{ slug: str
 
 // Copy audit 2026-09-16: replaced passages retained for editorial rollback.
 // Camera, perspective, movement, light, reflections and texture all need to agree. For Bud Light Seltzer, Deven Langston replaced the truck-side wrap across several live-action shots. The breakdown shows the original footage alongside the finished result.
+
+// Previous contact CTA to /#contact: Talk through the shot.

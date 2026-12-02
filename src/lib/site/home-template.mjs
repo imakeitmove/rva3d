@@ -7,6 +7,8 @@
 // "Selected 3D animation and motion work by ${brandName()}."
 // Public-safety audit 2026-09-15; previous wording retained for reference:
 // "${brandName()} — selected animation & motion"
+// Previous home action: link("#contact", "Get in touch", "button").
+import { consultationUrl } from "./booking.mjs";
 import { brandName, brandTextHtml, escapeHtml as e } from "./brand.mjs";
 
 import { icon } from "../../../public/site-assets/v004_icons.js";
@@ -36,7 +38,7 @@ export function v008Page(data, { header, tokens }) {
     <p class="sr-only" id="hero-announcement" role="status"></p>
     <details class="v-film-details"><summary>Film details</summary><p id="hero-description">Selected 3D animation, visualization and motion design. Explore the case studies for our role and project credits.</p></details>
     </div><div class="v-frame v-tagline-unit"><div class="v-hero-copy"><h1><span>If a picture is worth a thousand words,</span> <strong>imagine what an <em>animation</em> can say.</strong></h1></div>
-    <div class="v-intro"><p>${brandName(true)} is a Richmond, Virginia studio creating 3D animation, product and technical visualization, motion graphics and VFX. Bring an early idea or an existing production that needs experienced hands.</p><div class="v-intro-anchors"><img class="v-intro-logo" data-brand-artwork="home-intro" src="${data.logoStill}" alt="RVA3D" width="1172" height="352">${link("#contact", "Get in touch", "button")}</div></div></div></div></section>
+    <div class="v-intro"><p>${brandName(true)} is a Richmond, Virginia studio creating 3D animation, product and technical visualization, motion graphics and VFX. Bring an early idea or an existing production that needs experienced hands.</p><div class="v-intro-anchors"><img class="v-intro-logo" data-brand-artwork="home-intro" src="${data.logoStill}" alt="RVA3D" width="1172" height="352">${link(consultationUrl, "Schedule a conversation", "button")}</div></div></div></div></section>
     <!-- V005 standalone logo separator retained in archived template; V007 places the exact mark in the intro row. -->
     <section class="v-ribbon-section" data-tone="void" aria-label="Finished work gallery"><div class="v-ribbon" id="ribbon" tabindex="-1"><div class="v-ribbon-track">${data.ribbon.map((item, i) => `<button class="v-thumb" type="button" data-index="${i}" data-media-id="${e(item.id)}" aria-label="View ${e(item.alt || item.title)}" aria-expanded="false" aria-controls="inline-viewer"><img src="${e(item.thumbnail || item.poster?.src || item.src)}" alt="" width="320" height="180" loading="lazy" decoding="async" style="object-position:${e(item.focalPoint)}"></button>`).join("")}</div></div>
     <section id="inline-viewer" class="v-viewer" aria-label="Selected gallery media" hidden><div class="v-viewer-inner"><div class="v-viewer-stage"><div class="v-viewer-backdrop" aria-hidden="true"></div><button type="button" class="v-circle" id="viewer-prev" aria-label="Previous gallery item"><span aria-hidden="true">&#9664;</span></button><div class="v-viewer-media"></div><button type="button" class="v-circle" id="viewer-next" aria-label="Next gallery item"><span aria-hidden="true">&#9654;</span></button><button type="button" id="viewer-fullscreen" class="v-viewer-fullscreen" aria-label="Enter gallery fullscreen">${arrow}</button></div></div></section><p class="sr-only" id="gallery-announcement" role="status"></p></section>

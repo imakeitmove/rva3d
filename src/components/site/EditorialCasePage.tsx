@@ -7,6 +7,7 @@ import type { CSSProperties } from "react";
 import type { WorkCaseStudy, WorkEditorial, WorkEditorialSection, WorkMedia, WorkMediaColumn } from "@/content/work/types";
 import { capabilities } from "@/content/capabilities";
 import { headline, protectedMedia } from "@/lib/site/content";
+import { consultationUrl } from "@/lib/site/booking.mjs";
 import { siteHref } from "@/lib/site/paths";
 import { BrandText } from "./Brand";
 import { PermissionReviewShell } from "./PermissionReviewShell";
@@ -127,7 +128,7 @@ export function EditorialCasePage({ study, editorial, next, permissionReview = f
       {/* Previously adjacent CTA content; the scoped wrapper now adds an editorial pause. */}
       {!permissionReview && <><div className={styles.contactCta}>
       <p>{editorial.closing.ctaText}</p>
-      <a className="button" href={siteHref("/#contact")}>Get in touch ↗</a>
+      <a className="button" href={consultationUrl}>Schedule a conversation ↗</a>
       </div>
       <div className="related-capabilities"><h3>Related capabilities</h3>
         {related.map(item => <a className="editorial-link" key={item.slug} href={siteHref(`/capabilities#${item.slug}`)}>{item.title} ↗</a>)}
@@ -157,3 +158,5 @@ export function EditorialCasePage({ study, editorial, next, permissionReview = f
 //           <strong>{credit.name}</strong> — {credit.role}{credit.organization ? ` · ${credit.organization}` : ""}
 //         </p>)}
 //       </details>}
+
+// Previous contact CTA to /#contact: Get in touch.

@@ -1,5 +1,23 @@
 # RVA3D current website handoff
 
+## December 2, 2026 | Approved for the sealed Production release
+
+Deven reviewed and accepted the implementation and authorized commit, push and deployment. The public Cal.com profile leads directly to the 30-minute RVA3D Zoom consultation. The signed-out intake shows name, email and discussion topic, optional company and guests, a privacy notice and email verification. No booking was submitted. The preceding local review and its evidence are recorded below.
+
+## December 2, 2026 | Booking-first contact, local owner review
+
+**Open [the built local contact preview](http://127.0.0.1:3059/#contact).** The editable source is the canonical `rva3d-main-integration-20260912` worktree on `main`, initially clean at `feae8b7b0cc4f153b3016d5fdc8b450e315c0dd3`. Remote main and the November 27 turbine package seal matched this revision. The parent preview branch has unrelated work. All booking changes are local and unstaged. Owner acceptance and release authorization are pending.
+
+The shared contact section keeps the dark background, wordmark, green accent and “Add dimension to your work” heading. Its primary action opens [the consultation calendar](https://cal.com/rva3d/consultation) in the same tab. The homepage, capabilities, VFX detail, work, case templates and FAQ use the full booking label. The desktop and mobile header use “Schedule a call.” The FAQ describes both first-contact paths. Email and (804) 392-8183 are secondary links. A native disclosure contains the existing inquiry form with its existing submission action, validation, honeypot and rate limit. The privacy page links directly to the form.
+
+Source changes span `src/components/site/{Contact.tsx,Contact.module.css,Header.tsx,CapabilityOverview.tsx,CapabilityDetail.tsx,WorkPages.tsx,EditorialCasePage.tsx,HowWeWork.tsx,StudioPages.tsx}`, `src/lib/site/{booking.mjs,home-template.mjs}`, `src/content/site/how-we-work.ts` and the capabilities browser check’s expected CTA destination. The shared URL lives in `booking.mjs`.
+
+**Technical verification.** With pinned Node 22.23.2, `npm.cmd run lint` passed without warnings, `npm.cmd run test:content` passed (67 passed, 11 existing skips), and `npm.cmd run build` passed including TypeScript. `git diff --check` passed. Chrome checks against the built preview covered 1440, 768, 390 and 320 px widths, visible desktop/mobile navigation, no horizontal overflow, destinations, focus order/indicator, Enter/Space, touch, collapsed fields skipped by Tab, typed values surviving collapse, required fields, invalid email and a valid disposable preview submission returning the protected non-delivery response. Verified `/contact`, `/#contact`, ten public case-study contact sections, a fresh `/#inquiry` and the privacy return link. Following the primary CTA opened the public event with 30 minutes, Zoom and available times. No real booking or email delivery. Physical devices and other browser engines were not tested.
+
+Evidence and runnable browser checks are in the ignored sibling folder `../rva3d/artifacts/booking_contact_20261202/`. Desktop and mobile before/after captures are named `{before,after}-{1440,390}.png`; full-section captures have the suffix `-section.png`. The expanded mobile form is `after-390-expanded.png`. The temporary Webpack dev server hit an existing global selector error in BestiesCase.module.css on Work and was stopped. The normal optimized build and its Work routes passed. The build also reported the existing optional Notion portfolio settings were absent.
+
+**Resume here.** Review the booking emphasis and disclosure on the local preview at desktop and phone width. Expect the button to reach the calendar, Back to return to the site and the form to appear on expansion. The preview listens on loopback only. To restart it after shutdown, use pinned Node and `npm.cmd run start -- --hostname 127.0.0.1 --port 3059` from this worktree. No commit, push or deployment.
+
 ## October 29: Wawa visual acceptance and authorized Production release
 
 Deven explicitly authorized scoped staging, commit, push and deployment through the existing sealed Production workflow. The October 28 Wawa correction is unchanged. Canonical main started with only WawaCase.tsx and this handoff modified; the older dirty preview checkout remains untouched.

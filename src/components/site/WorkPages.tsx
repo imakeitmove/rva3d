@@ -21,6 +21,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { capabilities } from "@/content/capabilities";
 import { studies, headline, context, protectedMedia } from "@/lib/site/content";
+import { consultationUrl } from "@/lib/site/booking.mjs";
 import { siteHref } from "@/lib/site/paths";
 import { Shell } from "./Shell";
 import { SiteMedia } from "./SiteMedia";
@@ -71,7 +72,7 @@ export function WorkIndex() {
       <div data-project-controls hidden><p className="label work-project-announcement" data-project-status role="status" aria-atomic="true">Showing {initialCount} of {featuredStudies.length} projects</p><button className="button" data-control-tone="purple" data-project-load-more type="button">Load more <span aria-hidden="true">↓</span></button></div>
       <noscript><style>{'[data-project-mode="inventory"] [data-project-card][hidden]{display:block!important}'}</style><p>All projects are shown when JavaScript is unavailable.</p></noscript>
     </section>
-    <section className="work-closing" data-tone="paper"><div className="v-frame"><h2><span className="work-closing-highlight">Your project</span> doesn’t have to look like any of these.</h2><div className="work-closing-copy"><p>Bring the product, story or shot you need to solve. We’ll work out what to make and how to get it finished.</p><a className={[navigation.link, navigation.greenCta].join(" ")} href={siteHref("/#contact")}>Tell us what you’re making <span aria-hidden="true">↗</span></a></div></div></section>
+    <section className="work-closing" data-tone="paper"><div className="v-frame"><h2><span className="work-closing-highlight">Your project</span> doesn’t have to look like any of these.</h2><div className="work-closing-copy"><p>Bring the product, story or shot you need to solve. We’ll work out what to make and how to get it finished.</p><a className={[navigation.link, navigation.greenCta].join(" ")} href={consultationUrl}>Schedule a conversation <span aria-hidden="true">↗</span></a></div></div></section>
   </Shell>;
 }
 // Superseded four-card replacement/long closing treatment retained as source-only comments.
@@ -124,7 +125,7 @@ export async function CasePage({ params }: Props) {
       {slug === "cable-snake" && <details className="process-details"><summary>Behind the practical / digital match</summary><p>{study.processChapters[0].summary}</p>{study.processChapters[0].media.map(media => <SiteMedia key={media.src} media={protectedMedia(media)} />)}</details>}
       {slug === "amsoil-xpd-wind-grease" && <details className="process-details"><summary>From animation to a ten-foot image</summary><p>{study.processChapters[3].summary}</p>{study.processChapters[3].media.map(media => <SiteMedia key={media.src} media={protectedMedia(media)} />)}</details>}
       <div className="related-capabilities"><h3>Related capabilities</h3>{related.map(item => <a className="editorial-link" key={item.slug} href={siteHref(`/capabilities#${item.slug}`)}>{item.title} ↗</a>)}</div>
-      <a className="button" href={siteHref("/#contact")}>Tell us about your project ↗</a>
+      <a className="button" href={consultationUrl}>Schedule a conversation ↗</a>
     </section>
     <nav className="v-broad case-next" aria-label="More projects" data-tone="paper"><div><p className="label">Next project</p><a href={siteHref(`/work/${next.slug}`)}>{headline[next.slug]} ↗</a></div><a className="editorial-link" href={siteHref(`/work#${slug}`)}>← Back to Case Studies</a></nav>
   </article></Shell>;
@@ -148,3 +149,5 @@ export async function CasePage({ params }: Props) {
 //     ...(slug === "geico-geckos-cereal-box" && process.env.NODE_ENV === "development" ? { robots: { index: false, follow: false } } : {}),
 //     alternates: { canonical: `https://www.rva3d.com/work/${study.slug}` },
 //   };
+
+// Previous contact CTA to /#contact: Tell us what you’re making / Tell us about your project.

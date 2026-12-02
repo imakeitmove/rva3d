@@ -9,7 +9,9 @@ import processMedia from "@/content/site/how_we_work_media.generated.json";
 import { mediaUrl } from "@/lib/site/content";
 
 import { buyerFaqs, processSteps } from "@/content/site/how-we-work";
-import { siteHref } from "@/lib/site/paths";
+import { consultationUrl } from "@/lib/site/booking.mjs";
+// Previous internal inquiry link used siteHref.
+// import { siteHref } from "@/lib/site/paths";
 import { Brand } from "./Brand";
 // Previous page-switcher import retained for restoration.
 // import { EditorialPageNav } from "./EditorialPageNav";
@@ -115,7 +117,7 @@ export function WorkingProcess() {
           <div className={["editorial-width", styles.planInner].join(" ")}>
             <h2 id="plan-title">A clear plan leaves more room for the <span className="work-closing-highlight">interesting part</span>.</h2>
             {/* Previous CTA: Get in touch, using the default green button treatment. */}
-            <a className="button" data-control-tone="purple" href={siteHref("/#contact")}>Start a project <span aria-hidden="true">↗</span></a>
+            <a className="button" data-control-tone="purple" href={consultationUrl}>Schedule a conversation <span aria-hidden="true">↗</span></a>
           </div>
         </section>
 
@@ -370,3 +372,5 @@ export function BuyerFaq() { return (
 
 // Copy audit 2026-09-16: replaced passages retained for editorial rollback.
 // A hands-on build and technical visualization from Deven Langston’s experience behind RVA3D.
+
+// Previous contact CTA to /#contact: Start a project.

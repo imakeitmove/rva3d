@@ -6,6 +6,7 @@ import proof from "@/content/site/capability-proof-v2.generated.json";
 import { capabilityOverview as copy } from "@/content/site/capability-overview";
 import type { WorkMedia, WorkVideoMedia } from "@/content/work/types";
 import { mediaUrl, protectedMedia } from "@/lib/site/content";
+import { consultationUrl } from "@/lib/site/booking.mjs";
 import { siteHref } from "@/lib/site/paths";
 import { Shell } from "./Shell";
 import { SiteMedia } from "./SiteMedia";
@@ -36,7 +37,7 @@ export function CapabilityOverview() {
       <div className={`${styles.width} ${styles.heroGrid}`}>
         <div><p className={styles.eyebrow}>Capabilities</p><h1>{copy.headline}</h1>
           <p className={styles.intro}>{copy.intro}</p>
-          <a className={styles.cta} href={siteHref("/#contact")}>Start a project <span aria-hidden="true">↗</span></a>
+          <a className={styles.cta} href={consultationUrl}>Schedule a conversation <span aria-hidden="true">↗</span></a>
         </div>
         <figure><SiteMedia media={protectedMedia(featuredMedia.capabilities as WorkMedia)} priority sizes="(max-width: 900px) 100vw, 52vw" />
           <figcaption>RVA3D / Self-promotional render</figcaption>
@@ -73,3 +74,5 @@ export function CapabilityOverview() {
       </div></section>
   </div></GeicoExperience></Shell>;
 }
+
+// Previous contact CTA to /#contact: Start a project.
