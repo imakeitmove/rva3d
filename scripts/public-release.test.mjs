@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
@@ -527,4 +528,36 @@ test("Uncommon Goods refresh preserves the exact source sequence and silent-loop
   assert.equal(study.indexMedia.src, media.card.src);
   assert.notEqual(study.heroMedia.src, media.card.src);
   assert.deepEqual(study.editorial.sections.slice(0, 5).map(section => section.media.src), media.slides.map(item => item.src));
+});
+
+
+test("email signature keeps the approved transparent artwork and live contact details", async () => {
+  const png = await fs.readFile(path.join(root, "public/assets/images/logos/email-signature-logo.png"));
+  assert.equal(createHash("sha256").update(png).digest("hex"), "40c840ae752da2f5375ebb80388397b5a75759fb63c498e342edc9d602bfa0bd");
+  assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  assert.equal(png.readUInt32BE(16), 336);
+  assert.equal(png.readUInt32BE(20), 116);
+  assert.equal(png[25], 6, "Approved PNG must retain RGBA transparency");
+  const html = await fs.readFile(path.join(root, "docs/brand/RVA3D_Deven_Signature_R01_V001.html"), "utf8");
+  const plain = await fs.readFile(path.join(root, "docs/brand/RVA3D_Deven_Signature_R01_V001.txt"), "utf8");
+  for (const value of ["Deven Langston", "Founder / Lead Artist", "deven@rva3d.com", "(804) 691-7535", "https://www.rva3d.com", "https://cal.com/rva3d/consultation"]) {
+    assert(html.includes(value), "HTML signature must retain " + value);
+    assert(plain.includes(value), "Plain-text fallback must retain " + value);
+  }
+  assert(html.includes('src="https://www.rva3d.com/assets/images/logos/email-signature-logo.png"'));
+  assert(html.includes('alt="RVA3D studio logo" width="168" height="58"'));
+  assert(html.includes('role="presentation" cellpadding="0" cellspacing="0" border="0"'));
+  assert(!html.includes("data:image"), "Assistant HTML needs the direct hosted image, not an embedded data URI");
+});
+
+test("signature release exports and public routing allow only the exact approved logo", async () => {
+  const packaging = await fs.readFile(path.join(root, "scripts/prepare-preview-release.mjs"), "utf8");
+  const proxy = await fs.readFile(path.join(root, "src/proxy.ts"), "utf8");
+  const roots = packaging.split("const roots = [")[1].split("];")[0];
+  for (const file of ["public/assets/images/logos/email-signature-logo.png", "docs/brand/RVA3D_Deven_Signature_R01_V001.html", "docs/brand/RVA3D_Deven_Signature_R01_V001.txt"]) {
+    assert(roots.includes(JSON.stringify(file)), "Sealed release must include " + file);
+  }
+  for (const directory of ["public/assets", "public/assets/images", "public/assets/images/logos", "docs/brand"]) assert(!roots.includes(JSON.stringify(directory)), "Do not export unrelated files from " + directory);
+  assert(proxy.includes('pathname === "/assets/images/logos/email-signature-logo.png"'));
+  assert(!proxy.includes('pathname.startsWith("/assets/'));
 });

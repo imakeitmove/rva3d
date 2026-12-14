@@ -38,6 +38,9 @@ export function proxy(request: NextRequest) {
   // Owner-approved public logo only; other models and all private routes stay gated.
   if (pathname === "/models/RVA_Logo_010_spin_loop_001.glb") return finishPublic(NextResponse.next());
 
+  // Exact owner-approved email signature PNG; other logo assets remain private.
+  if (pathname === "/assets/images/logos/email-signature-logo.png") return finishPublic(NextResponse.next());
+
   // Exact App Router icon routes only; all other publication boundaries remain unchanged.
   if (pathname === "/icon.png" || pathname === "/apple-icon.png") return finishPublic(NextResponse.next());
   // Noise Tech uses this exact processed public brand mark as its outcome-section label.

@@ -431,3 +431,29 @@ This draft now recommends:
 - **Let case-study imagery provide most of the site's changing color.**
 
 The result should feel like a dark technical workspace that becomes vivid exactly when RVA3D has something important to show.
+
+
+## 13. Deven email signature
+
+Prepared December 14, 2026. The approved horizontal kit is maintained here as [HTML](RVA3D_Deven_Signature_R01_V001.html) and [plain text](RVA3D_Deven_Signature_R01_V001.txt), retaining its existing R01_V001 identity. The downloaded kit remains untouched. This adapts the approved template; it does not establish another signature design or alter account settings.
+
+**Intended canonical image URL, pending deployment:** https://www.rva3d.com/assets/images/logos/email-signature-logo.png. Anonymous Production GET on December 14 returned **404**, so this is not yet a verified live URL. Local Next.js GET returned **200**, **image/png**, 30,968 bytes, no redirect, authentication or cookie. After an authorized sealed Production release, independently repeat that GET and record its status, MIME type and byte hash here before declaring it live.
+
+### Approved artwork and provenance
+
+- Latest owner designation: [December 10 signature handoff](https://app.notion.com/p/432a9ba2f25881e5ac4cd1f90493887a), specifically its latest-logo entry and visually accepted horizontal Gmail layout. This supersedes the older onBlack PNG and the intermediate inaccessible Drive reference.
+- Original: [RVA_Logo_010_blackGreen_withStroke_onAlpha.png](https://drive.google.com/file/d/1uA862Dm72AZyxEcCMtrCuv7kFaeUzc9u/view), also at W:/PROJECTS/_ACTIVE/2026_RVA3D_LogoDesign/output/RVA_Logo_010_blackGreen_withStroke_onAlpha.png. Local bytes match current Drive metadata: PNG, 1122 x 386, 39,232 bytes, SHA-256 553c691deee8c8fccab08450b202afda83da8366dd54c9b76ff3101708201659. Drive public sharing remains unverified and is unnecessary for website delivery.
+- Signature derivative: extracted byte-for-byte from C:/Users/devenjames/Downloads/RVA3D_Deven_Signature_R01_V001.html. No generation, redraw, recolor or resampling. Its actual size is 336 x 116, displayed at the template's 168 x 58. The older handoff called the resized PNG 168 x 58; that is the display size, not the downloaded file's intrinsic resolution.
+- Website file: public/assets/images/logos/email-signature-logo.png; transparent RGBA PNG, 30,968 bytes, SHA-256 40c840ae752da2f5375ebb80388397b5a75759fb63c498e342edc9d602bfa0bd. Fully transparent and partially transparent pixels verified. Preserve these approved bytes.
+
+### Reuse in authorized correspondence
+
+For messages written on Deven's behalf, append the table from the HTML file once to the message's text/html body. Keep the direct HTTPS PNG source, explicit dimensions, alt text, inline table styles and all live contact text. Do not use a Drive preview URL, a data URI, a CSS background or a screenshot of the whole signature. Gmail connector messages must include the signature explicitly; the Gmail web signature setting is not a dependable source for API-composed bodies.
+
+The connected Gmail MIME interface supports multipart/alternative: put the message plus the TXT signature in the text/plain part first, and the message plus the HTML table in the text/html part second, with UTF-8 charset. For a deliberately plain-text message, use the TXT fallback. This is a payload recipe, not a sending instruction. Retain current From-address authorization and verification. Messages sent as Digital Deven must remain clearly identified as the assistant; this Deven signature does not approve a new assistant identity or signature.
+
+Keep Founder / Lead Artist, deven@rva3d.com, (804) 691-7535, https://www.rva3d.com and https://cal.com/rva3d/consultation. All remain selectable and usable when the logo is blocked. HTML rendering was checked in headless Edge against a white email body at 1440, 390 and 320 px with images both loaded and blocked. The layout is about 373 x 101 px at desktop/390, and 304 x 175 px at 320; narrow widths wrap contact text without horizontal overflow. Actual Gmail/Thunderbird paste, received-message rendering, mobile mail applications and dark-mode transformations still need owner acceptance. The approved dark text is intended for light message backgrounds; do not claim arbitrary dark-background contrast is verified.
+
+### Website and release boundary
+
+Editable production source: W:/PROJECTS/_ACTIVE/2026_RVA3D_Website/rva3d-main-integration-20260912 on main, in the imakeitmove/rva3d repository. The older rva3d checkout is a preserved dirty preview branch. src/proxy.ts permits only the exact signature PNG path; scripts/prepare-preview-release.mjs exports only that PNG and the two exact signature files. Other logo paths remain blocked. The existing [sealed release procedure](../production-release.md) still applies. Commit, push and deployment each require authorization. Local signature verification does not establish a sealed release or live availability. Local build verification and the remaining release steps are in [site_handoff.md](../site_handoff.md).

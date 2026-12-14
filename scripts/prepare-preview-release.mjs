@@ -83,7 +83,10 @@ if (releaseTarget === "production") {
 const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "rva3d-source-export-"));
 const archive = path.join(temporary, "source.tar");
 // Exact owner-approved header asset; never export the models directory wholesale.
-const roots = ["public/models/RVA_Logo_010_spin_loop_001.glb", "src", "prisma", "public/site-assets", "public/fonts", "public/media/brand_logos", "scripts",
+// Exact approved signature files; never export the logo or brand documentation directory wholesale.
+const roots = ["public/assets/images/logos/email-signature-logo.png",
+  "docs/brand/RVA3D_Deven_Signature_R01_V001.html", "docs/brand/RVA3D_Deven_Signature_R01_V001.txt",
+  "public/models/RVA_Logo_010_spin_loop_001.glb", "src", "prisma", "public/site-assets", "public/fonts", "public/media/brand_logos", "scripts",
   "package.json", "package-lock.json", "tsconfig.json", "next.config.ts", "postcss.config.mjs",
   "eslint.config.mjs", ".nvmrc", "docs/preview-release.md", "docs/rocky-preview-handoff.md",
   "docs/public-media-policy-followup.md", "docs/production-release.md"];
