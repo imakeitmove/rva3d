@@ -7,8 +7,10 @@ type PrivateMediaRouteProps = {
   params: Promise<{ file_name: string }>;
 };
 
-const privateMediaRoot =
-  "W:/PROJECTS/_ACTIVE/2026_RVA3D_Website/production/site_content/2_project/case_studies/amsoil_xpd_wind_grease/refresh/private_preview_media";
+// Keep workstation files out of production tracing, even when previews are configured.
+const privateMediaRoot = process.env.NODE_ENV === "production"
+  ? null
+  : "W:/PROJECTS/_ACTIVE/2026_RVA3D_Website/production/site_content/2_project/case_studies/amsoil_xpd_wind_grease/refresh/private_preview_media";
 
 const privateMediaFiles = {
   "amsoil_bearing_closeup_v001.webp": "image/webp",
@@ -71,7 +73,7 @@ function parseByteRange(rangeHeader: string, totalBytes: number) {
 }
 
 export async function GET(request: Request, { params }: PrivateMediaRouteProps) {
-  if (!isAmsoilPrivatePreviewEnabled()) {
+  if (!privateMediaRoot || !isAmsoilPrivatePreviewEnabled()) {
     return notFoundResponse();
   }
 
